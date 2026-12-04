@@ -1,0 +1,6 @@
+convention,n_charts,design1_n_hyp,design1_fdr_sig,design1_min_fdr_q,design1_mean_real_auc,design1_mean_real_minus_shuf
+Primary (TrueSolar + Classic + AA/A),4259,51,0,0.5332,0.5095,-0.0014
+LMT + Classic + AA/A,4259,51,0,0.2764,0.5109,-0.0025
+TrueSolar + Yajasi(00:00) + AA/A,4259,51,0,0.7744,0.5037,0.0042
+TrueSolar + SouthHemiFlip + AA/A,4259,51,0,0.5332,0.5159,0.0107
+Strict AA Only + No Boundary ±30m,3177,51,0,0.2942,0.5036,-0.0073

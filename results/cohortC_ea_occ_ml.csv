@@ -1,0 +1,6 @@
+cohort,target,n_train,n_test,pos_test,auc_baseline,auc_base_plus_ortho,delta_ortho,p_delta_ortho,auc_base_plus_full,delta_full,ci95_delta_full,p_delta_full,auc_pure_day_hour,p_pure_day_hour
+EastAsia_6Pillar,EA Occ: singer,5765,5847,1455,0.7414,0.7431,0.0018,0.494,0.7434,0.0021,"[-0.0036, +0.0074]",0.442,0.5047,0.588
+EastAsia_6Pillar,EA Occ: actor,5765,5847,940,0.6855,0.68,-0.0055,0.33,0.6839,-0.0016,"[-0.0120, +0.0096]",0.8,0.5059,0.598
+EastAsia_6Pillar,EA Occ: athlete,5765,5847,1468,0.8735,0.8728,-0.0007,0.598,0.8734,-0.0001,"[-0.0027, +0.0026]",0.928,0.5048,0.594
+EastAsia_6Pillar,EA Occ: politician,5765,5847,1419,0.8722,0.8684,-0.0038,0.008,0.8692,-0.0031,"[-0.0064, +0.0000]",0.058,0.5018,0.88
+EastAsia_6Pillar,EA Occ: writer,5765,5847,565,0.7407,0.7458,0.0052,0.224,0.7409,0.0002,"[-0.0084, +0.0088]",0.998,0.4791,0.126

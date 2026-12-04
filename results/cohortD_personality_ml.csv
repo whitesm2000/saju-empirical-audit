@@ -1,0 +1,7 @@
+cohort,target,n_train,n_test,pos_test,auc_baseline,auc_base_plus_ortho,delta_ortho,p_delta_ortho,auc_base_plus_full,delta_full,ci95_delta_full,p_delta_full,auc_pure_day_hour,p_pure_day_hour
+ADB_Personality,trait_long_marriage,2099,2160,75,0.6615,0.6247,-0.0369,0.268,0.6188,-0.0427,"[-0.1019, +0.0134]",0.168,0.5511,0.168
+ADB_Personality,trait_substance_abuse,2099,2160,46,0.6871,0.6453,-0.0418,0.264,0.5581,-0.129,"[-0.2142, -0.0409]",0.006,0.474,0.512
+ADB_Personality,trait_high_edu_iq,2099,2160,60,0.616,0.5485,-0.0675,0.072,0.5525,-0.0635,"[-0.1398, +0.0137]",0.104,0.5311,0.38
+ADB_Personality,trait_gorgeous,2099,2160,49,0.758,0.72,-0.038,0.264,0.6862,-0.0719,"[-0.1517, +0.0002]",0.052,0.4791,0.674
+ADB_Personality,trait_sexuality_lgb,2099,2160,39,0.4696,0.4808,0.0112,0.804,0.4871,0.0175,"[-0.0747, +0.1087]",0.698,0.368,0.0
+ADB_Personality,trait_prison_violent,2099,2160,65,0.5792,0.5836,0.0045,0.958,0.6218,0.0426,"[-0.0572, +0.1443]",0.418,0.5446,0.238

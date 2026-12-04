@@ -1,0 +1,16 @@
+cohort,target,feature,description,n_total,n_pos,odds_ratio,p_two_sided,test_or,test_p,fdr_q,test_fdr_q
+ADB_Personality_Traits,trait_gorgeous,has_dohwa,Dohwa (도화살) -> Gorgeous Appearance,4259,85,1.3114,0.22772030244796837,1.6375,0.1004616568286784,0.5693007561199209,0.502308284143392
+ADB_Personality_Traits,trait_gorgeous,tgg_1,Siksang (식상) -> Gorgeous Appearance,4259,85,1.1935,0.09198710675012772,1.1698,0.26614303083760393,0.4599355337506386,0.6653575770940098
+ADB_Personality_Traits,trait_long_marriage,natal_day_branch_combine,Natal Day-Branch Combine -> Marriage > 15 Yrs,4259,143,1.2616,0.2226159042769611,1.3701,0.22620154787739777,0.5693007561199209,0.6653575770940098
+ADB_Personality_Traits,trait_long_marriage,natal_day_branch_clash,Natal Day-Branch Clash -> Marriage > 15 Yrs (expect <1),4259,143,1.1067,0.6030099776207939,1.0727,0.7961541293006529,0.9852545201862343,0.8530222813935566
+ADB_Personality_Traits,trait_late_never_married,natal_day_branch_clash,Natal Day-Branch Clash -> Late/Never Married,4259,38,0.9705,0.9379883056047417,0.6473,0.4941221122080215,0.9852545201862343,0.8530222813935566
+ADB_Personality_Traits,trait_late_never_married,has_hwagae,Hwagae (화개살/고독) -> Late/Never Married,4259,38,0.9142,0.7949259027413731,1.2642,0.6579372236513003,0.9852545201862343,0.8530222813935566
+ADB_Personality_Traits,trait_high_edu_iq,tgg_4,Inseong (인성/학문) -> Extensive Education / High IQ,4259,108,0.9779,0.8201687797530715,1.0371,0.7803423458981507,0.9852545201862343,0.8530222813935566
+ADB_Personality_Traits,trait_high_edu_iq,has_cheoneul,Cheoneul (천을귀인) -> Extensive Education / High IQ,4259,108,1.0218,0.912259237514667,1.0884,0.7480340673592036,0.9852545201862343,0.8530222813935566
+ADB_Personality_Traits,trait_substance_abuse,elem_water,Excess Water -> Substance Abuse,4259,84,0.9623,0.7473441413575228,1.1256,0.4416495582665182,0.9852545201862343,0.8530222813935566
+ADB_Personality_Traits,trait_substance_abuse,elem_missing_cnt,Imbalanced/Missing Elements -> Substance Abuse,4259,84,1.2738,0.007748898322065228,1.5484,9.334736038489105e-05,0.11623347483097843,0.0014002104057733657
+ADB_Personality_Traits,trait_substance_abuse,natal_branch_clash,Natal Clashes -> Substance Abuse,4259,84,1.1555,0.1571488936544147,0.9766,0.8756571208661894,0.5693007561199209,0.8756571208661894
+ADB_Personality_Traits,trait_prison_violent,has_yangin,Yangin (양인살) -> Prison/Violent Crime,4259,138,0.957,0.855603164434664,0.6306,0.2563467101674325,0.9852545201862343,0.6653575770940098
+ADB_Personality_Traits,trait_prison_violent,is_baekho,Baekho (백호대살) -> Prison/Violent Crime,4259,138,0.856,0.3888630683195795,0.8816,0.6344025694392685,0.833278003541956,0.8530222813935566
+ADB_Personality_Traits,trait_prison_violent,natal_branch_punish,Natal Punishment (형살) -> Prison/Violent Crime,4259,138,0.8342,0.058683813791288814,0.7851,0.09462010704167619,0.4401286034346661,0.502308284143392
+ADB_Personality_Traits,trait_sexuality_lgb,yang_ratio,Yin/Yang Ratio -> LGB Orientation,4259,77,1.0022,0.9852545201862343,1.1036,0.5546126559993267,0.9852545201862343,0.8530222813935566

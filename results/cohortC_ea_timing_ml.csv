@@ -1,0 +1,4 @@
+cohort,event_type,train_events,test_events,test_within_auc_real,test_within_auc_shuffled,delta_real_minus_shuf,p_real_vs_shuf
+EastAsia_6Pillar,death_all,4637,4564,0.5243,0.5331,-0.0088,0.1816
+EastAsia_6Pillar,marriage,1592,1495,0.51,0.5061,0.0039,0.7342
+EastAsia_6Pillar,divorce,260,235,0.4971,0.4969,0.0001,0.9968

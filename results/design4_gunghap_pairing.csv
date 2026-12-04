@@ -1,0 +1,16 @@
+feature,description,n_couples,real_mean,matched_ctrl_mean,diff,p_two_sided,fdr_q
+day_stem_combine,Day Stem Combine (일간합 — classic soulmate),4213,0.10278,0.10131,0.00147,0.7687810615089483,0.8870550709718634
+day_branch_yukhap,Day Branch 6-Combine (일지 육합 — 배우자궁 합),4213,0.08355,0.08025,0.0033,0.4593650078607864,0.7651641490654009
+day_branch_samhap,Day Branch Triad (일지 삼합),4213,0.15096,0.16513,-0.01417,0.015887649876969254,0.11716757383190175
+day_branch_clash,Day Branch Clash (일지 충 — 배우자궁 충),4213,0.0883,0.08476,0.00354,0.44220640173323517,0.7651641490654009
+day_branch_wonjin,Day Branch Wonjin (일지 원진살),4213,0.08118,0.08381,-0.00263,0.5544798436777969,0.7651641490654009
+day_branch_punish,Day Branch Punishment (일지 형살),4213,0.12556,0.12245,0.00311,0.5611203759812939,0.7651641490654009
+day_cheonguk_jichung,Day Cheonguk-Jichung (일주 천극지충),4213,0.01092,0.01258,-0.00166,0.3314649679556465,0.7651641490654009
+day_stem_generate,Day Stem Generating (일간 상생),4213,0.41158,0.39955,0.01203,0.13348367817781598,0.5005637931668099
+day_stem_control,Day Stem Controlling (일간 상극),4213,0.39188,0.40273,-0.01085,0.17256699897146216,0.5177009969143865
+elem_complementarity,Five-Element Complementarity (오행 보완),4213,0.29179,0.29707,-0.00529,0.02343351476638035,0.11716757383190175
+combined_elem_entropy,Combined Five-Element Balance Entropy,4213,1.46728,1.46995,-0.00268,0.021545906825757973,0.11716757383190175
+yongsin_mutual_score,Mutual Yongsin Match (억부 용신 상호보완),4213,0.40328,0.39945,0.00382,0.6531641619377008,0.8164552024221259
+yongsin_elem_supply,Partner Supply of Yongsin Element,4213,0.39772,0.39779,-7e-05,0.9801068757254818,0.9801068757254818
+johu_complement,Seasonal Johu Complement (조후 보완),4213,0.12272,0.11856,0.00415,0.40204524393584073,0.7651641490654009
+gunghap_composite_score,Composite 궁합 Score,4213,0.77237,0.76829,0.00408,0.8403945993203995,0.9004227849861424

@@ -1,0 +1,16 @@
+cohort,target,feature,description,n_total,n_pos,odds_ratio,p_two_sided,test_or,test_p,fdr_q,test_fdr_q
+ADB_JungYang_Replication,trait_long_marriage,yang_ratio,Jung&Yang(2015) Yin/Yang Ratio -> trait_long_marriage,4259,143,0.8939,0.191248813844484,0.9755,0.8341818269502014,0.6979969537083968,0.9625174926348478
+ADB_JungYang_Replication,trait_late_never_married,yang_ratio,Jung&Yang(2015) Yin/Yang Ratio -> trait_late_never_married,4259,38,0.9927,0.9648626841376486,0.9165,0.7204873775943366,0.9852545201862343,0.9625174926348478
+ADB_JungYang_Replication,trait_substance_abuse,yang_ratio,Jung&Yang(2015) Yin/Yang Ratio -> trait_substance_abuse,4259,84,0.914,0.41854346766783124,0.9574,0.7718436547407169,0.8667457198885825,0.9625174926348478
+ADB_JungYang_Replication,trait_high_edu_iq,yang_ratio,Jung&Yang(2015) Yin/Yang Ratio -> trait_high_edu_iq,4259,108,0.9298,0.46226438394057734,0.8921,0.38170833849803043,0.8667457198885825,0.8319189839989901
+ADB_JungYang_Replication,trait_gorgeous,yang_ratio,Jung&Yang(2015) Yin/Yang Ratio -> trait_gorgeous,4259,85,0.8464,0.1457503192232367,0.7334,0.054328730515069874,0.6979969537083968,0.7436105089700662
+ADB_JungYang_Replication,trait_sexuality_lgb,yang_ratio,Jung&Yang(2015) Yin/Yang Ratio -> trait_sexuality_lgb,4259,77,1.0022,0.9852545201862343,1.1036,0.5546126559993267,0.9852545201862343,0.8319189839989901
+ADB_JungYang_Replication,trait_prison_violent,yang_ratio,Jung&Yang(2015) Yin/Yang Ratio -> trait_prison_violent,4259,138,0.927,0.3853509775631635,0.8996,0.402964193030376,0.8667457198885825,0.8319189839989901
+ADB_JungYang_Replication,ever_divorced,yang_ratio,Jung&Yang(2015) Yin/Yang Ratio -> ever_divorced,4259,122,0.979,0.8205670387425752,0.8703,0.3384404608522069,0.9852545201862343,0.8319189839989901
+ADB_JungYang_Replication,has_psych_diag,yang_ratio,Jung&Yang(2015) Yin/Yang Ratio -> has_psych_diag,4259,145,0.8898,0.17785873946582642,0.887,0.33186338854765507,0.6979969537083968,0.8319189839989901
+ADB_JungYang_Replication,voc_entertainment,yang_ratio,Jung&Yang(2015) Yin/Yang Ratio -> voc_entertainment,4259,891,1.0113,0.7740837744404585,1.0026,0.9620582934262001,0.9852545201862343,0.9679318052372908
+ADB_JungYang_Replication,voc_writers,yang_ratio,Jung&Yang(2015) Yin/Yang Ratio -> voc_writers,4259,863,0.9931,0.8591099912969494,0.9148,0.09914806786267549,0.9852545201862343,0.7436105089700662
+ADB_JungYang_Replication,voc_politics,yang_ratio,Jung&Yang(2015) Yin/Yang Ratio -> voc_politics,4259,536,1.0572,0.23266565123613225,1.0497,0.4502653651998728,0.6979969537083968,0.8319189839989901
+ADB_JungYang_Replication,voc_sports,yang_ratio,Jung&Yang(2015) Yin/Yang Ratio -> voc_sports,4259,606,1.0164,0.7273224481818297,0.9973,0.9679318052372908,0.9852545201862343,0.9679318052372908
+ADB_JungYang_Replication,voc_military,yang_ratio,Jung&Yang(2015) Yin/Yang Ratio -> voc_military,4259,251,1.0085,0.9011353761054496,1.0641,0.5172530736425387,0.9852545201862343,0.8319189839989901
+ADB_JungYang_Replication,voc_science_med,yang_ratio,Jung&Yang(2015) Yin/Yang Ratio -> voc_science_med,4259,503,0.9137,0.06556608627538354,0.9417,0.372168967749252,0.6979969537083968,0.8319189839989901
