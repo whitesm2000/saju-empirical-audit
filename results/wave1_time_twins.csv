@@ -1,4 +1,3 @@
 test,n_pairs,twin_metric,ctrl_metric,diff,p_two_sided
 WD_SameDay_OccMatch,24370,0.55634,0.56726,-0.01092,0.0015319240281863825
 WD_SameDay_LifespanDiffYrs,26720,17.584,18.457,-0.873,2.633953030438261e-30
-ADB_SameDayHour_VocSim,6187,0.16755,0.15852,0.00904,0.029755216636215807

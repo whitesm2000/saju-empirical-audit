@@ -1,17 +1,4 @@
 cohort,event_type,train_events,test_events,test_within_auc_real,test_within_auc_shuffled,delta_real_minus_shuf,p_real_vs_shuf
-ADB_8Pillar_Primary,death_all,886,922,0.5207,0.5013,0.0194,0.1789
-ADB_8Pillar_Primary,career_peak,361,398,0.5012,0.5256,-0.0244,0.2779
-ADB_8Pillar_Primary,crisis_loss,157,141,0.4937,0.5215,-0.0277,0.4499
-ADB_8Pillar_Primary,career_shift,401,484,0.5059,0.5032,0.0027,0.8909
-ADB_8Pillar_Primary,marriage,257,271,0.5203,0.5377,-0.0173,0.5253
-ADB_8Pillar_Primary,death_sudden,124,122,0.4836,0.5052,-0.0216,0.5847
-ADB_8Pillar_Primary,divorce,60,41,0.5408,0.4814,0.0594,0.4176
-ADB_AA_Strict_Yajasi,death_all,750,779,0.5136,0.4901,0.0235,0.1318
-ADB_AA_Strict_Yajasi,career_peak,268,287,0.4907,0.524,-0.0333,0.2182
-ADB_AA_Strict_Yajasi,crisis_loss,120,105,0.5101,0.5303,-0.0202,0.6342
-ADB_AA_Strict_Yajasi,career_shift,272,377,0.4729,0.5051,-0.0323,0.1619
-ADB_AA_Strict_Yajasi,death_sudden,99,102,0.4831,0.5116,-0.0285,0.5018
-ADB_AA_Strict_Yajasi,marriage,189,202,0.5265,0.4876,0.039,0.2117
 Wikidata_6Pillar,death_sudden,9184,9066,0.5373,0.5344,0.0029,0.5295
 Wikidata_6Pillar,career_peak,700,649,0.5138,0.5051,0.0087,0.6243
 Wikidata_6Pillar,divorce,3259,3369,0.5107,0.5077,0.003,0.6987

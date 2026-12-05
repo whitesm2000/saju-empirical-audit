@@ -1,0 +1,160 @@
+{
+ "families": {
+  "design1_timing_WD": {
+   "n": 27,
+   "fdr_sig": 0,
+   "min_q": 0.284,
+   "min_p": 0.012402584300957462
+  },
+  "design2_WD_exactFE": {
+   "n": 10,
+   "fdr_sig": 0,
+   "min_q": 0.172,
+   "min_p": 0.017240442159392497
+  },
+  "gunghap_pairing": {
+   "n": 15,
+   "fdr_sig": 0,
+   "min_q": 0.117,
+   "min_p": 0.015887649876969254
+  },
+  "gunghap_decade_divorce": {
+   "n": 12,
+   "fdr_sig": 0,
+   "min_q": 0.06,
+   "min_p": 0.005010319488153106
+  },
+  "EA_occ_FE": {
+   "n": 9,
+   "fdr_sig": 0,
+   "min_q": 0.492,
+   "min_p": 0.09521573343492827
+  },
+  "eminence_WD": {
+   "n": 18,
+   "fdr_sig": 0,
+   "min_q": 0.939,
+   "min_p": 0.057099503272478064
+  },
+  "wolun_WD": {
+   "n": 14,
+   "fdr_sig": 0,
+   "min_q": 0.75,
+   "min_p": 0.09404780764154975
+  },
+  "wolun_EA": {
+   "n": 11,
+   "fdr_sig": 0,
+   "min_q": 0.535,
+   "min_p": 0.06582486592596266
+  },
+  "yukchin_family": {
+   "n": 13,
+   "fdr_sig": 0,
+   "min_q": 0.888,
+   "min_p": 0.06834090045972542
+  }
+ },
+ "omnibus": {
+  "n_tests": 129,
+  "fdr_sig_within_family": 0,
+  "fdr_sig_pooled": 0,
+  "min_q_pooled": 0.371,
+  "raw_p_lt_05": 11,
+  "raw_pct": 8.5,
+  "median_p": 0.501,
+  "ks_D": 0.0773,
+  "ks_p": 0.4033
+ },
+ "bayes": {
+  "n_claims": 16,
+  "BF01_r0707_range": [
+   13.3,
+   213.5
+  ],
+  "BF01_r010_range": [
+   2.0,
+   30.2
+  ],
+  "dropped_claims": [],
+  "equiv_claims_BF_range": [
+   15.6,
+   213.5
+  ],
+  "equiv_claims_BF010_range": [
+   2.3,
+   30.2
+  ]
+ },
+ "timing_ml": {
+  "n_pairs": 7,
+  "n_sig": 0,
+  "min_p": 0.182,
+  "max_p": 0.997
+ },
+ "cross_ml": {
+  "n_binary_targets": 11,
+  "n_sig_positive": 0,
+  "WD_delta_full_range": [
+   -0.0051,
+   0.0007
+  ],
+  "WD_mean": -0.0014,
+  "EA_mean": -0.0005
+ },
+ "eminence_WD_first_rows": [
+  {
+   "feature": "has_cheoneul",
+   "eminent_mean": 0.3548,
+   "calendar_null_mean": 0.3539,
+   "p_two_sided": 0.6901
+  },
+  {
+   "feature": "has_samgi",
+   "eminent_mean": 0.0185,
+   "calendar_null_mean": 0.0184,
+   "p_two_sided": 0.8984
+  },
+  {
+   "feature": "has_dohwa",
+   "eminent_mean": 0.2818,
+   "calendar_null_mean": 0.2806,
+   "p_two_sided": 0.571
+  },
+  {
+   "feature": "has_yeokma",
+   "eminent_mean": 0.2622,
+   "calendar_null_mean": 0.2639,
+   "p_two_sided": 0.4039
+  },
+  {
+   "feature": "has_hwagae",
+   "eminent_mean": 0.6134,
+   "calendar_null_mean": 0.6129,
+   "p_two_sided": 0.8147
+  },
+  {
+   "feature": "is_gwoegang",
+   "eminent_mean": 0.0842,
+   "calendar_null_mean": 0.0828,
+   "p_two_sided": 0.3043
+  },
+  {
+   "feature": "is_baekho",
+   "eminent_mean": 0.3126,
+   "calendar_null_mean": 0.3131,
+   "p_two_sided": 0.8344
+  },
+  {
+   "feature": "has_yangin",
+   "eminent_mean": 0.1196,
+   "calendar_null_mean": 0.1192,
+   "p_two_sided": 0.7688
+  }
+ ],
+ "counts": {
+  "unique_individuals": 88351,
+  "dated_events": 67636,
+  "couples": 4327
+ }
+}

@@ -1,22 +1,4 @@
 cohort,event_type,feature,description,n_people,event_rate,control_rate,raw_diff,shuf_season_diff,net_diff_adj,p_raw,p_season_adj,fdr_q_adj
-ADB_8Pillar,marriage,wol_combine_day_branch,Monthly Branch 6-Combine with Day Branch (월운 일지합),417,0.06795,0.08473,-0.01679,-0.00087,-0.01591,0.20229614399877585,0.42675938384722295,0.5486906363750009
-ADB_8Pillar,marriage,wol_stem_combine_dm,Monthly Stem Combine with Day Master (월운 천간합),417,0.09033,0.10306,-0.01274,-0.01294,0.0002,0.38497914089964236,0.9922852110535104,0.9922852110535104
-ADB_8Pillar,marriage,wol_spouse_star,Monthly Spouse Star (월운 배우자성),417,0.33933,0.3697,-0.03038,0.0168,-0.04718,0.21983419966428772,0.1961506338953668,0.405175150086952
-ADB_8Pillar,marriage,wol_dohwa,Monthly Peach Blossom (월운 도화),417,0.10751,0.14676,-0.03924,-0.07281,0.03357,0.01391466655195071,0.03959241601960572,0.405175150086952
-ADB_8Pillar,divorce,wol_clash_day_branch,Monthly Branch Clash with Day Branch (월운 일지충),85,0.03529,0.0877,-0.05241,-0.00749,-0.04492,0.01033610401767278,0.22509730560386224,0.405175150086952
-ADB_8Pillar,divorce,wol_punish_day,Monthly Punishment with Day Branch (월운 일지형),85,0.17647,0.1016,0.07487,0.00107,0.0738,0.09845650894305202,0.20804558573960005,0.405175150086952
-ADB_8Pillar,divorce,wol_cheonguk_jichung_day,Monthly Day-Pillar Stem+Branch Clash (월운 일주 천극지충),85,0.00588,0.01533,-0.00945,-0.00428,-0.00517,0.1522526438970933,0.7114550327567676,0.8003869118513636
-ADB_8Pillar,death_all,wol_clash_day_branch,Monthly Branch Clash with Day Branch (월운 일지충),1772,0.07816,0.0838,-0.00564,-0.01334,0.0077,0.417001738026664,0.4258574950816185,0.5486906363750009
-ADB_8Pillar,death_all,wol_cheonguk_jichung_day,Monthly Day-Pillar Stem+Branch Clash (월운 일주 천극지충),1772,0.01524,0.01313,0.0021,-0.00557,0.00767,0.48987060627994966,0.05205082090422087,0.405175150086952
-ADB_8Pillar,death_all,wol_punish_day,Monthly Punishment with Day Branch (월운 일지형),1772,0.11597,0.12654,-0.01057,-0.00308,-0.00749,0.20138832335644422,0.5213181990381003,0.6255818388457203
-ADB_8Pillar,death_all,wol_favorable_eokbu,"Monthly Favorable Eokbu (월운 용신월, expect lower)",1772,0.45711,0.46559,-0.00848,0.00862,-0.01709,0.3563595402703069,0.19605722148984203,0.405175150086952
-ADB_8Pillar,death_sudden,wol_clash_day_branch,Monthly Branch Clash with Day Branch (월운 일지충),240,0.09167,0.08258,0.00909,-0.03182,0.04091,0.6556642054651031,0.10613678028248293,0.405175150086952
-ADB_8Pillar,death_sudden,wol_cheonguk_jichung_day,Monthly Day-Pillar Stem+Branch Clash (월운 일주 천극지충),240,0.00417,0.01098,-0.00682,-0.01439,0.00758,0.14199308882946568,0.1535383267783972,0.405175150086952
-ADB_8Pillar,death_sudden,wol_punish_day,Monthly Punishment with Day Branch (월운 일지형),240,0.10417,0.12614,-0.02197,-0.02121,-0.00076,0.3105586227203853,0.979838242897846,0.9922852110535104
-ADB_8Pillar,death_sudden,wol_favorable_eokbu,"Monthly Favorable Eokbu (월운 용신월, expect lower)",240,0.43083,0.46917,-0.03833,0.00424,-0.04258,0.12434508627384604,0.22484520010783046,0.405175150086952
-ADB_8Pillar,career_peak,wol_favorable_eokbu,Monthly Favorable Eokbu (월운 용신월),546,0.48195,0.47062,0.01133,0.03901,-0.02768,0.5016618560030117,0.24772996293471117,0.4053763029840728
-ADB_8Pillar,career_peak,wol_officer_star,Monthly Officer/Honor Star (월운 관성),546,0.33803,0.36221,-0.02419,-0.06652,0.04233,0.25847669152344727,0.15593508751455246,0.405175150086952
-ADB_8Pillar,career_peak,wol_cheoneul,Monthly Heavenly Nobleman (월운 천을귀인),546,0.18611,0.1649,0.02121,-0.00385,0.02507,0.23034424192032651,0.3067929351335956,0.46018940270039344
 Wikidata_6Pillar,marriage,wol_combine_day_branch,Monthly Branch 6-Combine with Day Branch (월운 일지합),3084,0.08615,0.08308,0.00307,-0.00176,0.00483,0.5702975646480657,0.5224687444148134,0.8140105785830277
 Wikidata_6Pillar,marriage,wol_stem_combine_dm,Monthly Stem Combine with Day Master (월운 천간합),3084,0.10285,0.09978,0.00307,-0.00149,0.00456,0.6040861774616167,0.5814361275593055,0.8140105785830277
 Wikidata_6Pillar,marriage,wol_spouse_star,Monthly Spouse Star (월운 배우자성),3084,0.37281,0.3608,0.01201,-0.00187,0.01388,0.19696444882498618,0.2885370640943995,0.7504277347980102
