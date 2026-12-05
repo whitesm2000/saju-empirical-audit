@@ -28,7 +28,7 @@ from statsmodels.stats.multitest import multipletests
 import saju_engine as se
 from build_datasets import DATA_DIR, parse_wd_date, run_sparql
 
-OUT_DIR = Path("/Users/jpark/Documents/saju-study/results")
+from paths import OUT_DIR, adb_available
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 
@@ -383,6 +383,11 @@ def main():
     print(f"  Baseline (birth years + age gap):  {auc_b:.4f}")
     print(f"  Baseline + Full 궁합 Saju:         {auc_f:.4f} (Δ = {auc_f - auc_b:+.4f}, 95% CI [{lo:+.4f}, {hi:+.4f}], p = {p_boot:.4f})")
     print(f"  Pure 속궁합 + Day Pillars ONLY:    {auc_gh:.4f}")
+    pd.DataFrame([{
+        "cohort": "Wikidata_Couples", "n_train": len(tr), "n_test": len(te),
+        "auc_baseline": auc_b, "auc_full": auc_f, "delta_auc": auc_f - auc_b,
+        "ci95_lo": lo, "ci95_hi": hi, "p": p_boot,
+    }]).to_csv(OUT_DIR / "design4_gunghap_ml_ceiling.csv", index=False)
 
 
 if __name__ == "__main__":

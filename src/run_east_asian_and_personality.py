@@ -34,7 +34,7 @@ import run_design1_timing as d1
 import run_design2_ceiling as d2
 from build_datasets import DATA_DIR, deterministic_split, parse_wd_date, run_sparql
 
-OUT_DIR = Path("/Users/jpark/Documents/saju-study/results")
+from paths import OUT_DIR, adb_available
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 GENDER_MAP = {"http://www.wikidata.org/entity/Q6581097": "M", "http://www.wikidata.org/entity/Q6581072": "F"}
@@ -191,6 +191,20 @@ def fetch_east_asian_cohort() -> Tuple[pd.DataFrame, pd.DataFrame]:
     return df_p, df_e
 
 
+def exact_within_cell_ols(df: pd.DataFrame, target: str, feature: str, gkeys: List[str]) -> Dict:
+    st_cnt = df.groupby(gkeys)[target].transform(lambda s: s.nunique())
+    sub = df[st_cnt >= 2].copy()
+    if len(sub) < 200:
+        raise ValueError(f"Insufficient overlap for {target}: {len(sub)} rows")
+    y_dm = sub[target] - sub.groupby(gkeys)[target].transform("mean")
+    x_dm = sub[feature] - sub.groupby(gkeys)[feature].transform("mean")
+    res = sm.OLS(y_dm, x_dm).fit()
+    return {
+        "n_overlap": len(sub), "n_pos": int(sub[target].sum()),
+        "beta_fe": round(float(res.params.iloc[0]), 5), "p_fe": float(res.pvalues.iloc[0]),
+    }
+
+
 def run_east_asian_study():
     df_p, df_e = fetch_east_asian_cohort()
     print("\n=== Cohort C: East Asian / Korean Public Figures — Design 1 Timing ===")
@@ -206,6 +220,7 @@ def run_east_asian_study():
     df_e_kr = df_e[df_e["country"] == "KR"]
     if len(df_e_kr) >= 200:
         hyp_kr, ml_kr = d1.run_timing_cohort("SouthKorea_Only", df_e_kr, charts_ea, natal_ea, has_daeun=False)
+        hyp_kr.to_csv(OUT_DIR / "cohortC_kr_timing_hyp.csv", index=False)
         print(f"[South Korea Only] Timing hypotheses surviving FDR q < 0.05: {(hyp_kr['fdr_q'] < 0.05).sum()} / {len(hyp_kr)}")
         if len(ml_kr):
             print(ml_kr.to_string(index=False))
@@ -243,12 +258,10 @@ def run_east_asian_study():
         sub = df_feat[st_cnt >= 2].copy()
         if len(sub) < 200:
             continue
-        y_dm = sub[col] - sub.groupby(gkeys)[col].transform("mean")
-        x_dm = sub[feat_col] - sub.groupby(gkeys)[feat_col].transform("mean")
-        res = sm.OLS(y_dm, x_dm).fit()
+        fit = exact_within_cell_ols(df_feat, col, feat_col, gkeys)
         fe_rows.append({
-            "occ": occ, "feature": feat_col, "desc": desc, "n_strata_rows": len(sub),
-            "beta_fe": round(float(res.params.iloc[0]), 5), "p_fe": float(res.pvalues.iloc[0]),
+            "occ": occ, "feature": feat_col, "desc": desc, "n_strata_rows": fit["n_overlap"],
+            "beta_fe": fit["beta_fe"], "p_fe": fit["p_fe"],
         })
     df_ea_ml = pd.DataFrame(ml_rows)
     df_ea_fe = pd.DataFrame(fe_rows)
@@ -264,6 +277,8 @@ def run_east_asian_study():
 
 def run_personality_deep_dive():
     """Cohort D: Astro-Databank Detailed Personality / Psychological / Relationship Traits + Jung & Yang (2015) Yin/Yang Test."""
+    if not adb_available("adb_people.parquet", "c_sample.xml"):
+        return
     print("\n=== Cohort D: Astro-Databank Detailed Personality, Psych & Relationship Deep Dive (Full 8-Pillar) ===")
     adb_p = pd.read_parquet(DATA_DIR / "adb_people.parquet")
     tree = ET.parse(DATA_DIR / "c_sample.xml")

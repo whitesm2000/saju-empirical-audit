@@ -22,8 +22,8 @@ from statsmodels.stats.multitest import multipletests
 import saju_engine as se
 import run_design1_timing as d1
 
-DATA_DIR = Path("/Users/jpark/Documents/saju-study/data")
-OUT_DIR = Path("/Users/jpark/Documents/saju-study/results")
+from paths import DATA_DIR, adb_available
+from paths import OUT_DIR, adb_available
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 WOLUN_HYPOTHESES = [
@@ -153,10 +153,12 @@ def eval_wolun_cohort(cohort_name: str, df_e: pd.DataFrame, charts: Dict[str, se
 
 
 def main():
-    adb_p = pd.read_parquet(DATA_DIR / "adb_people.parquet")
-    adb_e = pd.read_parquet(DATA_DIR / "adb_events.parquet")
-    c_adb, n_adb = d1.build_charts_adb(adb_p, use_true_solar=True, ja_mode="classic")
-    res_a = eval_wolun_cohort("ADB_8Pillar", adb_e, c_adb, n_adb)
+    res_a = pd.DataFrame()
+    if adb_available("adb_people.parquet", "adb_events.parquet"):
+        adb_p = pd.read_parquet(DATA_DIR / "adb_people.parquet")
+        adb_e = pd.read_parquet(DATA_DIR / "adb_events.parquet")
+        c_adb, n_adb = d1.build_charts_adb(adb_p, use_true_solar=True, ja_mode="classic")
+        res_a = eval_wolun_cohort("ADB_8Pillar", adb_e, c_adb, n_adb)
 
     wd_p = pd.read_parquet(DATA_DIR / "wd_people.parquet")
     wd_e = pd.read_parquet(DATA_DIR / "wd_events.parquet")

@@ -21,8 +21,8 @@ from statsmodels.stats.multitest import multipletests
 import saju_engine as se
 import run_design4_gunghap as d4
 
-DATA_DIR = Path("/Users/jpark/Documents/saju-study/data")
-OUT_DIR = Path("/Users/jpark/Documents/saju-study/results")
+from paths import DATA_DIR, adb_available
+from paths import OUT_DIR, adb_available
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 
@@ -133,6 +133,7 @@ def build_bayes_tost_summary():
     em = pd.read_csv(OUT_DIR / "wave1_eminence_enrichment.csv")
 
     records = []
+    has_adb = adb_available("adb_people.parquet", "adb_events.parquet")
 
     def add_row(domain, claim, n, diff, se_val, t_stat, p_val, margin=0.01):
         bf_std = jzs_bf01_one_sample(t_stat, n, r=0.70710678)
@@ -164,6 +165,8 @@ def build_bayes_tost_summary():
         ("ADB_8Pillar_Primary", "career_peak", "dae_favorable_eokbu", "Career Peak (8-Pillar): 대운 용신운"),
     ]
     for coh, et, feat, label in d1_picks:
+        if coh.startswith("ADB") and not has_adb:
+            continue
         sub = h1[(h1["cohort"] == coh) & (h1["event_type"] == et) & (h1["feature"] == feat)]
         if len(sub) == 0:
             continue

@@ -6,7 +6,8 @@ import numpy as np, pandas as pd
 from scipy import stats
 from statsmodels.stats.multitest import multipletests
 
-R = Path("results")
+from paths import OUT_DIR
+R = OUT_DIR
 rd = lambda f: pd.read_csv(R / f)
 
 fam = {}  # family name -> p array (non-ADB only)

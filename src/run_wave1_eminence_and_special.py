@@ -26,10 +26,10 @@ from statsmodels.stats.multitest import multipletests
 
 import saju_engine as se
 import run_design2_ceiling as d2
-import run_design5_neural_and_schools as d5
+import gyeokguk_features as d5
 
-DATA_DIR = Path("/Users/jpark/Documents/saju-study/data")
-OUT_DIR = Path("/Users/jpark/Documents/saju-study/results")
+from paths import DATA_DIR, adb_available
+from paths import OUT_DIR, adb_available
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 # Classical special-star definitions
@@ -172,6 +172,8 @@ def run_eminence_cohort(cohort_name: str, df: pd.DataFrame, is_adb: bool, n_null
 
 def run_special_star_trait_tests():
     """Test classical trait claims for 간여지동, 홍염살, 현침살, 천라지망, 괴강일주 on ADB 8-pillar (N=4,259)."""
+    if not adb_available("adb_people.parquet"):
+        return
     adb_p = pd.read_parquet(DATA_DIR / "adb_people.parquet")
     df_adb = d2.build_feature_table(adb_p, is_adb=True, use_true_solar=True, ja_mode="classic")
     sp_rows = []
@@ -205,7 +207,6 @@ def run_special_star_trait_tests():
 
 
 def main():
-    adb_p = pd.read_parquet(DATA_DIR / "adb_people.parquet")
     wd_p = pd.read_parquet(DATA_DIR / "wd_people.parquet")
     ea_p = pd.read_parquet(DATA_DIR / "ea_people.parquet")
 
@@ -215,7 +216,10 @@ def main():
         ea_p[["person_id", "gender", "birth_year", "birth_month", "birth_day"]].assign(qid=ea_p["person_id"].str[3:]),
     ], ignore_index=True).drop_duplicates(subset=["qid"])
 
-    res_adb = run_eminence_cohort("ADB_8Pillar_Eminent", adb_p, is_adb=True, n_null_draws=5)
+    res_adb = pd.DataFrame()
+    if adb_available("adb_people.parquet"):
+        adb_p = pd.read_parquet(DATA_DIR / "adb_people.parquet")
+        res_adb = run_eminence_cohort("ADB_8Pillar_Eminent", adb_p, is_adb=True, n_null_draws=5)
     res_wd = run_eminence_cohort("Wikidata_6Pillar_Eminent", wd_all, is_adb=False, n_null_draws=2)
     pd.concat([res_adb, res_wd], ignore_index=True).to_csv(OUT_DIR / "wave1_eminence_enrichment.csv", index=False)
     run_special_star_trait_tests()

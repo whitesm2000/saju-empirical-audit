@@ -32,8 +32,8 @@ from statsmodels.stats.multitest import multipletests
 
 import saju_engine as se
 
-DATA_DIR = Path("/Users/jpark/Documents/saju-study/data")
-OUT_DIR = Path("/Users/jpark/Documents/saju-study/results")
+from paths import DATA_DIR, adb_available
+from paths import OUT_DIR, adb_available
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 
@@ -312,71 +312,67 @@ def main():
     trait_results = []
 
     # 1. Cohort A: Astro-Databank Full 8-Pillar
-    print("=== Design 2: Cohort A (Astro-Databank Rodden AA/A — Full 8-Pillar) ===")
-    adb_p = pd.read_parquet(DATA_DIR / "adb_people.parquet")
-    df_adb = build_feature_table(adb_p, is_adb=True, use_true_solar=True, ja_mode="classic")
-    print(f"Built 8-pillar feature table: N = {len(df_adb)}")
+    if adb_available("adb_people.parquet"):
+        print("=== Design 2: Cohort A (Astro-Databank Rodden AA/A — Full 8-Pillar) ===")
+        adb_p = pd.read_parquet(DATA_DIR / "adb_people.parquet")
+        df_adb = build_feature_table(adb_p, is_adb=True, use_true_solar=True, ja_mode="classic")
+        print(f"Built 8-pillar feature table: N = {len(df_adb)}")
 
-    adb_targets = [
-        ("Entertainment", "voc_entertainment"),
-        ("Music", "voc_music"),
-        ("Writers", "voc_writers"),
-        ("Politics", "voc_politics"),
-        ("Sports", "voc_sports"),
-        ("Business", "voc_business"),
-        ("Military", "voc_military"),
-        ("Science/Med/Edu", "voc_science_med"),
-        ("Art", "voc_art"),
-        ("Criminal", "voc_criminal"),
-        ("Ever Divorced", "ever_divorced"),
-        ("Psych Diagnosis", "has_psych_diag"),
-    ]
-    for label, col in adb_targets:
-        res = eval_binary_target(df_adb, "ADB_8Pillar", label, col, has_hour=True)
-        ml_results.append(res)
+        adb_targets = [
+            ("Entertainment", "voc_entertainment"),
+            ("Music", "voc_music"),
+            ("Writers", "voc_writers"),
+            ("Politics", "voc_politics"),
+            ("Sports", "voc_sports"),
+            ("Business", "voc_business"),
+            ("Military", "voc_military"),
+            ("Science/Med/Edu", "voc_science_med"),
+            ("Art", "voc_art"),
+            ("Criminal", "voc_criminal"),
+            ("Ever Divorced", "ever_divorced"),
+            ("Psych Diagnosis", "has_psych_diag"),
+        ]
+        for label, col in adb_targets:
+            res = eval_binary_target(df_adb, "ADB_8Pillar", label, col, has_hour=True)
+            ml_results.append(res)
 
-    life_results.append(eval_lifespan_target(df_adb, "ADB_8Pillar", max_birth_year=1925, has_hour=True))
+        life_results.append(eval_lifespan_target(df_adb, "ADB_8Pillar", max_birth_year=1925, has_hour=True))
 
-    adb_trait_specs = [
-        ("voc_entertainment", "has_dohwa", "Dohwa (도화살) -> Entertainment"),
-        ("voc_music", "has_dohwa", "Dohwa (도화살) -> Music"),
-        ("voc_entertainment", "tgg_1", "Siksang/Output (식상) -> Entertainment"),
-        ("voc_writers", "tgg_1", "Siksang/Output (식상) -> Writers"),
-        ("voc_writers", "tgg_4", "Inseong/Resource (인성) -> Writers"),
-        ("voc_art", "has_hwagae", "Hwagae (화개살) -> Art"),
-        ("voc_writers", "has_hwagae", "Hwagae (화개살) -> Writers"),
-        ("voc_music", "has_hwagae", "Hwagae (화개살) -> Music"),
-        ("voc_sports", "has_yeokma", "Yeokma (역마살) -> Sports"),
-        ("voc_sports", "has_yangin", "Yangin (양인살) -> Sports"),
-        ("voc_sports", "tgg_0", "Bigeop/Self (비겁) -> Sports"),
-        ("voc_politics", "tgg_3", "Gwanseong/Authority (관성) -> Politics"),
-        ("voc_military", "tgg_3", "Gwanseong/Authority (관성) -> Military"),
-        ("voc_military", "has_yangin", "Yangin (양인살) -> Military"),
-        ("voc_military", "is_gwoegang", "Gwoegang (괴강살) -> Military"),
-        ("voc_military", "is_baekho", "Baekho (백호대살) -> Military"),
-        ("voc_business", "tgg_2", "Jaeseong/Wealth (재성) -> Business"),
-        ("voc_science_med", "tgg_4", "Inseong/Resource (인성) -> Science/Med/Edu"),
-        ("voc_criminal", "has_yangin", "Yangin (양인살) -> Criminal"),
-        ("voc_criminal", "natal_branch_punish", "Natal Punishment (원국 형살) -> Criminal"),
-        ("ever_divorced", "natal_day_branch_clash", "Natal Day-Branch Clash (원국 일지충) -> Divorce"),
-        ("ever_divorced", "natal_branch_clash", "Natal Branch Clash count -> Divorce"),
-        ("ever_divorced", "tgg_1", "Siksang/Output (식상) -> Divorce"),
-        ("has_psych_diag", "natal_gwimun", "Gwimun (귀문관살) -> Psych Diagnosis"),
-        ("has_psych_diag", "elem_missing_cnt", "Missing Elements count -> Psych Diagnosis"),
-    ]
-    trait_results.append(run_classical_trait_tests(df_adb, "ADB_8Pillar", adb_trait_specs))
+        adb_trait_specs = [
+            ("voc_entertainment", "has_dohwa", "Dohwa (도화살) -> Entertainment"),
+            ("voc_music", "has_dohwa", "Dohwa (도화살) -> Music"),
+            ("voc_entertainment", "tgg_1", "Siksang/Output (식상) -> Entertainment"),
+            ("voc_writers", "tgg_1", "Siksang/Output (식상) -> Writers"),
+            ("voc_writers", "tgg_4", "Inseong/Resource (인성) -> Writers"),
+            ("voc_art", "has_hwagae", "Hwagae (화개살) -> Art"),
+            ("voc_writers", "has_hwagae", "Hwagae (화개살) -> Writers"),
+            ("voc_music", "has_hwagae", "Hwagae (화개살) -> Music"),
+            ("voc_sports", "has_yeokma", "Yeokma (역마살) -> Sports"),
+            ("voc_sports", "has_yangin", "Yangin (양인살) -> Sports"),
+            ("voc_sports", "tgg_0", "Bigeop/Self (비겁) -> Sports"),
+            ("voc_politics", "tgg_3", "Gwanseong/Authority (관성) -> Politics"),
+            ("voc_military", "tgg_3", "Gwanseong/Authority (관성) -> Military"),
+            ("voc_military", "has_yangin", "Yangin (양인살) -> Military"),
+            ("voc_military", "is_gwoegang", "Gwoegang (괴강살) -> Military"),
+            ("voc_military", "is_baekho", "Baekho (백호대살) -> Military"),
+            ("voc_business", "tgg_2", "Jaeseong/Wealth (재성) -> Business"),
+            ("voc_science_med", "tgg_4", "Inseong/Resource (인성) -> Science/Med/Edu"),
+            ("voc_criminal", "has_yangin", "Yangin (양인살) -> Criminal"),
+            ("voc_criminal", "natal_branch_punish", "Natal Punishment (원국 형살) -> Criminal"),
+            ("ever_divorced", "natal_day_branch_clash", "Natal Day-Branch Clash (원국 일지충) -> Divorce"),
+            ("ever_divorced", "natal_branch_clash", "Natal Branch Clash count -> Divorce"),
+            ("ever_divorced", "tgg_1", "Siksang/Output (식상) -> Divorce"),
+            ("has_psych_diag", "natal_gwimun", "Gwimun (귀문관살) -> Psych Diagnosis"),
+            ("has_psych_diag", "elem_missing_cnt", "Missing Elements count -> Psych Diagnosis"),
+        ]
+        trait_results.append(run_classical_trait_tests(df_adb, "ADB_8Pillar", adb_trait_specs))
 
-    # 2. Cohort B: Wikidata Large-N 6-Pillar (use birth-year-balanced occupation cohort if present!)
+    # 2. Cohort B: Wikidata Large-N 6-Pillar
     wd_p_path = DATA_DIR / "wd_people.parquet"
-    wd_bal_path = DATA_DIR / "wd_occ_balanced.parquet"
     if wd_p_path.exists():
         print("\n=== Design 2: Cohort B (Wikidata Public Figures — Large-N 6-Pillar) ===")
         wd_p = pd.read_parquet(wd_p_path)
-        if wd_bal_path.exists():
-            wd_occ = pd.read_parquet(wd_bal_path)
-            print(f"Using birth-year-balanced Wikidata occupation cohort: N = {len(wd_occ)}")
-        else:
-            wd_occ = wd_p[wd_p["occ_group"] != "other"].copy()
+        wd_occ = wd_p[wd_p["occ_group"] != "other"].copy()
         if len(wd_occ) >= 1000:
             df_wd = build_feature_table(wd_occ, is_adb=False)
             print(f"Built Wikidata 6-pillar occupation table: N = {len(df_wd)}")

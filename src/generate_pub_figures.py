@@ -17,8 +17,8 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from scipy import stats
 
-OUT_DIR = Path("results")
-FIG_DIR = Path("figures")
+from paths import OUT_DIR, REPO
+FIG_DIR = REPO / "figures"
 FIG_DIR.mkdir(parents=True, exist_ok=True)
 
 plt.rcParams.update({
@@ -170,8 +170,8 @@ def make_fig2_timing_and_ml_ceiling():
     pretty = lambda t: t.replace("EA Occ: ", "").replace("Occ: ", "").replace("composer_musician", "composer/musician").capitalize()
     b_items = [(f"Wikidata: {pretty(r.target)} (n={r.n_test:,})", r.delta_full, "#2e86c1") for r in d2.itertuples()]
     b_items += [(f"East Asia: {pretty(r.target)} (n={r.n_test:,})", r.delta_full, "#1b4f72") for r in ea_occ.itertuples()]
-    # Couples LightGBM divorce ceiling: value reported in Results text (AUC 0.6690 -> 0.6774)
-    b_items.append(("Couples: Gunghap -> Divorce (n=2,179)", +0.0085, "#ca6f1e"))
+    couples = pd.read_csv(OUT_DIR / "design4_gunghap_ml_ceiling.csv").iloc[0]
+    b_items.append((f"Couples: Gunghap -> Divorce (n={int(couples.n_test):,})", couples.delta_auc, "#ca6f1e"))
 
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.5, 5.4), gridspec_kw={"width_ratios": [1.0, 1.15]})
 

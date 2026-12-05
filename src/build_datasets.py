@@ -22,7 +22,7 @@ from typing import Dict, List, Optional, Tuple
 import pandas as pd
 import requests
 
-DATA_DIR = Path("/Users/jpark/Documents/saju-study/data")
+from paths import DATA_DIR, adb_available
 DATA_DIR.mkdir(parents=True, exist_ok=True)
 
 
@@ -82,6 +82,8 @@ VOCATION_PREFIXES = {
 
 def build_adb_cohort() -> Tuple[pd.DataFrame, pd.DataFrame]:
     xml_path = DATA_DIR / "c_sample.xml"
+    if not adb_available("c_sample.xml"):
+        return pd.DataFrame(), pd.DataFrame()
     tree = ET.parse(xml_path)
     root = tree.getroot()
 

@@ -21,8 +21,8 @@ from scipy import stats
 
 import saju_engine as se
 
-DATA_DIR = Path("/Users/jpark/Documents/saju-study/data")
-OUT_DIR = Path("/Users/jpark/Documents/saju-study/results")
+from paths import DATA_DIR, adb_available
+from paths import OUT_DIR, adb_available
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 
@@ -99,6 +99,8 @@ def run_wd_time_twins():
 
 def run_adb_day_hour_twins():
     """Astro-Databank Rodden AA/A: same-gender pairs with IDENTICAL Day Pillar + Hour Pillar (exact 일주+시주)."""
+    if not adb_available("adb_people.parquet"):
+        return []
     adb = pd.read_parquet(DATA_DIR / "adb_people.parquet")
     dh_keys = []
     for r in adb.itertuples(index=False):
@@ -141,9 +143,64 @@ def run_adb_day_hour_twins():
     return [{"test": "ADB_SameDayHour_VocSim", "n_pairs": len(ts), "twin_metric": round(float(ts.mean()), 5), "ctrl_metric": round(float(cs.mean()), 5), "diff": round(float(ts.mean() - cs.mean()), 5), "p_two_sided": float(p_s)}]
 
 
+def run_independent_time_twins():
+    rows = []
+    notes = (
+        "One same-gender pair per exact date; Jan 1 excluded; seed 20261205. "
+        "Family links unavailable, relatives cannot be excluded. "
+        "Controls are two other people with different birth days, matched on gender/year/month; "
+        "controls may recur across dates. Outcome-complete matched quadruplets only; "
+        "no birth-year cutoff; occupation includes other; paired two-sided t-test."
+    )
+    for cohort, filename in [("Wikidata", "wd_people.parquet"), ("EastAsia", "ea_people.parquet")]:
+        rng = np.random.default_rng(20261205)
+        people = pd.read_parquet(DATA_DIR / filename).drop_duplicates("person_id")
+        people = people[~((people.birth_month == 1) & (people.birth_day == 1))]
+        pools = {key: group for key, group in people.groupby(["gender", "birth_year", "birth_month"])}
+        metrics = {"lifespan_diff_years": [], "occupation_match": []}
+        for (year, month, day), date_group in people.groupby(["birth_year", "birth_month", "birth_day"]):
+            candidates = [group for _, group in date_group.groupby("gender") if len(group) >= 2]
+            if not candidates:
+                continue
+            group = candidates[int(rng.integers(len(candidates)))]
+            twins = group.iloc[rng.choice(len(group), size=2, replace=False)]
+            pool = pools[(twins.iloc[0].gender, year, month)]
+            pool = pool[pool.birth_day != day]
+            by_day = [group for _, group in pool.groupby("birth_day")]
+            if len(by_day) < 2:
+                continue
+            day_indices = rng.choice(len(by_day), size=2, replace=False)
+            controls = [by_day[index].iloc[int(rng.integers(len(by_day[index])))] for index in day_indices]
+            members = [twins.iloc[0], twins.iloc[1], *controls]
+            if all(pd.notna(member.lifespan) for member in members):
+                metrics["lifespan_diff_years"].append((
+                    abs(members[0].lifespan - members[1].lifespan),
+                    abs(members[2].lifespan - members[3].lifespan),
+                ))
+            if all(pd.notna(member.occ_group) for member in members):
+                metrics["occupation_match"].append((
+                    float(members[0].occ_group == members[1].occ_group),
+                    float(members[2].occ_group == members[3].occ_group),
+                ))
+        for outcome, pairs in metrics.items():
+            values = np.asarray(pairs, dtype=float).reshape(-1, 2)
+            twin_mean, ctrl_mean = values.mean(axis=0) if len(values) else (np.nan, np.nan)
+            p_value = stats.ttest_rel(values[:, 0], values[:, 1]).pvalue if len(values) >= 2 else np.nan
+            rows.append({
+                "cohort": cohort, "outcome": outcome, "n_pairs": len(values),
+                "twin_metric": twin_mean, "ctrl_metric": ctrl_mean,
+                "diff": twin_mean - ctrl_mean, "p_two_sided": p_value, "notes": notes,
+            })
+    result = pd.DataFrame(rows)
+    result.to_csv(OUT_DIR / "wave1_time_twins_indep.csv", index=False)
+    print(result.to_string(index=False))
+    return result
+
+
 def main():
     rows = run_wd_time_twins() + run_adb_day_hour_twins()
     pd.DataFrame(rows).to_csv(OUT_DIR / "wave1_time_twins.csv", index=False)
+    run_independent_time_twins()
 
 
 if __name__ == "__main__":

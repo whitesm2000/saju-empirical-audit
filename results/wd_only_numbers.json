@@ -4,65 +4,65 @@
    "n": 27,
    "fdr_sig": 0,
    "min_q": 0.284,
-   "min_p": 0.012402584300957462
+   "min_p": 0.012402584300957465
   },
   "design2_WD_exactFE": {
    "n": 10,
    "fdr_sig": 0,
-   "min_q": 0.172,
-   "min_p": 0.017240442159392497
+   "min_q": 0.193,
+   "min_p": 0.01930049083104712
   },
   "gunghap_pairing": {
    "n": 15,
    "fdr_sig": 0,
    "min_q": 0.117,
-   "min_p": 0.015887649876969254
+   "min_p": 0.015887649876969258
   },
   "gunghap_decade_divorce": {
    "n": 12,
    "fdr_sig": 0,
    "min_q": 0.06,
-   "min_p": 0.005010319488153106
+   "min_p": 0.005010319488153102
   },
   "EA_occ_FE": {
    "n": 9,
    "fdr_sig": 0,
    "min_q": 0.492,
-   "min_p": 0.09521573343492827
+   "min_p": 0.09521573343492848
   },
   "eminence_WD": {
    "n": 18,
    "fdr_sig": 0,
    "min_q": 0.939,
-   "min_p": 0.057099503272478064
+   "min_p": 0.057099503272478036
   },
   "wolun_WD": {
    "n": 14,
    "fdr_sig": 0,
    "min_q": 0.75,
-   "min_p": 0.09404780764154975
+   "min_p": 0.09404780764154969
   },
   "wolun_EA": {
    "n": 11,
    "fdr_sig": 0,
    "min_q": 0.535,
-   "min_p": 0.06582486592596266
+   "min_p": 0.06582486592596268
   },
   "yukchin_family": {
    "n": 13,
    "fdr_sig": 0,
    "min_q": 0.888,
-   "min_p": 0.06834090045972542
+   "min_p": 0.06834090045972539
   }
  },
  "omnibus": {
   "n_tests": 129,
   "fdr_sig_within_family": 0,
   "fdr_sig_pooled": 0,
-  "min_q_pooled": 0.371,
+  "min_q_pooled": 0.378,
   "raw_p_lt_05": 11,
   "raw_pct": 8.5,
-  "median_p": 0.501,
+  "median_p": 0.522,
   "ks_D": 0.0773,
   "ks_p": 0.4033
  },
@@ -96,11 +96,11 @@
   "n_binary_targets": 11,
   "n_sig_positive": 0,
   "WD_delta_full_range": [
-   -0.0051,
-   0.0007
+   -0.0047,
+   0.0005
   ],
   "WD_mean": -0.0014,
-  "EA_mean": -0.0005
+  "EA_mean": -0.0004
  },
  "eminence_WD_first_rows": [
   {

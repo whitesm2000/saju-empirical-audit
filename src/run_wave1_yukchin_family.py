@@ -24,7 +24,7 @@ import saju_engine as se
 import run_design1_timing as d1
 from build_datasets import DATA_DIR, deterministic_split, parse_wd_date, run_sparql
 
-OUT_DIR = Path("/Users/jpark/Documents/saju-study/results")
+from paths import OUT_DIR, adb_available
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 GENDER_MAP = {"http://www.wikidata.org/entity/Q6581097": "M", "http://www.wikidata.org/entity/Q6581072": "F"}
 

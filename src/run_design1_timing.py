@@ -28,8 +28,8 @@ from statsmodels.stats.multitest import multipletests
 
 import saju_engine as se
 
-DATA_DIR = Path("/Users/jpark/Documents/saju-study/data")
-OUT_DIR = Path("/Users/jpark/Documents/saju-study/results")
+from paths import DATA_DIR, adb_available
+from paths import OUT_DIR, adb_available
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 
@@ -288,6 +288,7 @@ def run_timing_cohort(
 
     # 2. Hypothesis-free ML timing upper bound (LightGBM on ALL Saju timing features -> locked 50% test set)
     ml_summary = []
+    leakage_rows = []
     for et, rows in ml_rows_by_type.items():
         df_m = pd.DataFrame(rows)
         train_df = df_m[df_m["split"] == "train"]
@@ -384,6 +385,45 @@ def run_timing_cohort(
             "p_real_vs_shuf": round(float(p_vs_shuf), 4),
         })
 
+        if cohort_name == "Wikidata_6Pillar":
+            leakage_rows.append({
+                "cohort": cohort_name, "event_type": et, "model": "main_no_calendar",
+                "test_within_auc_real": w_mean, "test_within_auc_shuffled": shuf_mean,
+                "delta": diff_vs_shuf, "p_real_vs_shuf": float(p_vs_shuf),
+                "p_real_vs_chance": float(w_p),
+            })
+            calendar_cols = ["se_stem", "se_branch", "se_b_rel_y_b", "se_clash_year_branch"]
+            leaky_cols = feat_cols + calendar_cols
+            rankings = []
+            for train_panel, test_panel in [(train_df, test_df), (tr_s, te_s)]:
+                leaky_model = lgb.LGBMClassifier(
+                    n_estimators=120, learning_rate=0.03, num_leaves=15, min_child_samples=40,
+                    subsample=0.8, colsample_bytree=0.8, random_state=42, verbose=-1,
+                )
+                leaky_model.fit(train_panel[leaky_cols], train_panel["y"].values)
+                evaluation = test_panel[["event_group_id", "y"]].copy()
+                evaluation["pred"] = leaky_model.predict_proba(test_panel[leaky_cols])[:, 1]
+                concordance = []
+                for _, group in evaluation.groupby("event_group_id"):
+                    positive = group.loc[group.y == 1, "pred"].values
+                    negative = group.loc[group.y == 0, "pred"].values
+                    if len(positive) == 1 and len(negative) >= 5:
+                        concordance.append(((positive[0] > negative).sum() + 0.5 * (positive[0] == negative).sum()) / len(negative))
+                rankings.append(np.asarray(concordance))
+            real_leaky, shuffled_leaky = rankings
+            leakage_rows.append({
+                "cohort": cohort_name, "event_type": et, "model": "leaky_with_calendar",
+                "test_within_auc_real": float(real_leaky.mean()),
+                "test_within_auc_shuffled": float(shuffled_leaky.mean()),
+                "delta": float(real_leaky.mean() - shuffled_leaky.mean()),
+                "p_real_vs_shuf": float(stats.ttest_ind(real_leaky, shuffled_leaky, equal_var=False).pvalue),
+                "p_real_vs_chance": float(stats.ttest_1samp(real_leaky, 0.5).pvalue),
+            })
+    if leakage_rows:
+        leakage = pd.DataFrame(leakage_rows)
+        leakage.to_csv(OUT_DIR / "design1_calendar_leakage.csv", index=False)
+        print("Calendar-leakage demonstration (locked test split, unchanged model settings):")
+        print(leakage.to_string(index=False))
     return df_hyp, pd.DataFrame(ml_summary)
 
 
@@ -392,22 +432,23 @@ def main():
     all_ml = []
 
     # Cohort A: Astro-Databank Full 8-Pillar (Primary: True Solar + Classic)
-    print("=== Design 1: Cohort A (Astro-Databank Rodden AA/A — Full 8-Pillar + Daewun) ===")
-    adb_p = pd.read_parquet(DATA_DIR / "adb_people.parquet")
-    adb_e = pd.read_parquet(DATA_DIR / "adb_events.parquet")
-    charts_adb, natal_adb = build_charts_adb(adb_p, use_true_solar=True, ja_mode="classic")
-    hyp_a, ml_a = run_timing_cohort("ADB_8Pillar_Primary", adb_e, charts_adb, natal_adb, has_daeun=True)
-    all_hyp.append(hyp_a)
-    all_ml.append(ml_a)
-    print("\n[ADB] ML Within-Person Timing Upper Bound (Locked Test Set):")
-    print(ml_a.to_string(index=False))
+    if adb_available("adb_people.parquet", "adb_events.parquet"):
+        print("=== Design 1: Cohort A (Astro-Databank Rodden AA/A — Full 8-Pillar + Daewun) ===")
+        adb_p = pd.read_parquet(DATA_DIR / "adb_people.parquet")
+        adb_e = pd.read_parquet(DATA_DIR / "adb_events.parquet")
+        charts_adb, natal_adb = build_charts_adb(adb_p, use_true_solar=True, ja_mode="classic")
+        hyp_a, ml_a = run_timing_cohort("ADB_8Pillar_Primary", adb_e, charts_adb, natal_adb, has_daeun=True)
+        all_hyp.append(hyp_a)
+        all_ml.append(ml_a)
+        print("\n[ADB] ML Within-Person Timing Upper Bound (Locked Test Set):")
+        print(ml_a.to_string(index=False))
 
-    # Sensitivity check on ADB: strict AA only + exclude ±30m solar-term & ±20m ja boundaries + 야자시
-    adb_aa = adb_p[adb_p["rodden"] == "AA"]
-    charts_aa, natal_aa = build_charts_adb(adb_aa, use_true_solar=True, ja_mode="midnight", exclude_boundaries=True)
-    hyp_aa, ml_aa = run_timing_cohort("ADB_AA_Strict_Yajasi", adb_e[adb_e["rodden"] == "AA"], charts_aa, natal_aa, has_daeun=True)
-    all_hyp.append(hyp_aa)
-    all_ml.append(ml_aa)
+        # Sensitivity check on ADB: strict AA only + exclude ±30m solar-term & ±20m ja boundaries + 야자시
+        adb_aa = adb_p[adb_p["rodden"] == "AA"]
+        charts_aa, natal_aa = build_charts_adb(adb_aa, use_true_solar=True, ja_mode="midnight", exclude_boundaries=True)
+        hyp_aa, ml_aa = run_timing_cohort("ADB_AA_Strict_Yajasi", adb_e[adb_e["rodden"] == "AA"], charts_aa, natal_aa, has_daeun=True)
+        all_hyp.append(hyp_aa)
+        all_ml.append(ml_aa)
 
     # Cohort B: Wikidata Large-N 6-Pillar Replication
     wd_p_path = DATA_DIR / "wd_people.parquet"
