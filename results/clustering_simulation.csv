@@ -1,0 +1,181 @@
+spike_share,seed,referent,model,auc
+0.0,0,original,calendar only,0.5773556839636135
+0.0,0,original,"relational, own chart",0.5266891698609759
+0.0,0,original,"relational, shuffled",0.5292293609474226
+0.0,0,bidirectional,calendar only,0.5123290806110189
+0.0,0,bidirectional,"relational, own chart",0.5044338920990903
+0.0,0,bidirectional,"relational, shuffled",0.5036901424566622
+0.0,0,stratified,calendar only,0.49621831912580805
+0.0,0,stratified,"relational, own chart",0.5025115853309685
+0.0,0,stratified,"relational, shuffled",0.5026717775616453
+0.0,1,original,calendar only,0.5706988543930103
+0.0,1,original,"relational, own chart",0.5302897577957019
+0.0,1,original,"relational, shuffled",0.5324512804177427
+0.0,1,bidirectional,calendar only,0.5090499539254388
+0.0,1,bidirectional,"relational, own chart",0.5061830923425217
+0.0,1,bidirectional,"relational, shuffled",0.5054436240770867
+0.0,1,stratified,calendar only,0.49664963993583683
+0.0,1,stratified,"relational, own chart",0.5000625703916907
+0.0,1,stratified,"relational, shuffled",0.49917520847316865
+0.0,2,original,calendar only,0.5769446816159618
+0.0,2,original,"relational, own chart",0.5237608412348896
+0.0,2,original,"relational, shuffled",0.522985664854177
+0.0,2,bidirectional,calendar only,0.5158293263829596
+0.0,2,bidirectional,"relational, own chart",0.5005392531344088
+0.0,2,bidirectional,"relational, shuffled",0.5053363591425875
+0.0,2,stratified,calendar only,0.49844964723857454
+0.0,2,stratified,"relational, own chart",0.49833730283557265
+0.0,2,stratified,"relational, shuffled",0.4997865456342965
+0.0,3,original,calendar only,0.579888588985241
+0.0,3,original,"relational, own chart",0.5304657439843795
+0.0,3,original,"relational, shuffled",0.5306035720438752
+0.0,3,bidirectional,calendar only,0.5181875610176304
+0.0,3,bidirectional,"relational, own chart",0.506185034169873
+0.0,3,bidirectional,"relational, shuffled",0.5043128696950554
+0.0,3,stratified,calendar only,0.5032906449204617
+0.0,3,stratified,"relational, own chart",0.5003503129845518
+0.0,3,stratified,"relational, shuffled",0.4998104864181933
+0.05,0,original,calendar only,0.5538875221694606
+0.05,0,original,"relational, own chart",0.5337833972195205
+0.05,0,original,"relational, shuffled",0.534092339378683
+0.05,0,bidirectional,calendar only,0.5309457062761027
+0.05,0,bidirectional,"relational, own chart",0.5074088906688026
+0.05,0,bidirectional,"relational, shuffled",0.5034326906573602
+0.05,0,stratified,calendar only,0.5155901367355111
+0.05,0,stratified,"relational, own chart",0.5017792779907317
+0.05,0,stratified,"relational, shuffled",0.5068138909548601
+0.05,1,original,calendar only,0.5408698422088486
+0.05,1,original,"relational, own chart",0.5405854313375275
+0.05,1,original,"relational, shuffled",0.5289587149179189
+0.05,1,bidirectional,calendar only,0.5281737409130727
+0.05,1,bidirectional,"relational, own chart",0.511245605852038
+0.05,1,bidirectional,"relational, shuffled",0.5055801412953209
+0.05,1,stratified,calendar only,0.5139418209121626
+0.05,1,stratified,"relational, own chart",0.5076506524385387
+0.05,1,stratified,"relational, shuffled",0.5011774610072695
+0.05,2,original,calendar only,0.5676537994877096
+0.05,2,original,"relational, own chart",0.5333775221318474
+0.05,2,original,"relational, shuffled",0.5341077607513594
+0.05,2,bidirectional,calendar only,0.5285242439221678
+0.05,2,bidirectional,"relational, own chart",0.4997753111939963
+0.05,2,bidirectional,"relational, shuffled",0.5139981126140295
+0.05,2,stratified,calendar only,0.5162000629128656
+0.05,2,stratified,"relational, own chart",0.5005392531344088
+0.05,2,stratified,"relational, shuffled",0.5093414371096032
+0.05,3,original,calendar only,0.5436627806811003
+0.05,3,original,"relational, own chart",0.540768391431689
+0.05,3,original,"relational, shuffled",0.54514443232068
+0.05,3,bidirectional,calendar only,0.5345891000976282
+0.05,3,bidirectional,"relational, own chart",0.5094354792396485
+0.05,3,bidirectional,"relational, shuffled",0.5175788204215241
+0.05,3,stratified,calendar only,0.5227703439958651
+0.05,3,stratified,"relational, own chart",0.506219491184747
+0.05,3,stratified,"relational, shuffled",0.5105381037156147
+0.1,0,original,calendar only,0.5631557869443333
+0.1,0,original,"relational, own chart",0.5520681961210595
+0.1,0,original,"relational, shuffled",0.5514159848961611
+0.1,0,bidirectional,calendar only,0.5484638709308313
+0.1,0,bidirectional,"relational, own chart",0.5229589793466446
+0.1,0,bidirectional,"relational, shuffled",0.5152125407632016
+0.1,0,stratified,calendar only,0.5354425310372447
+0.1,0,stratified,"relational, own chart",0.5179701355912809
+0.1,0,stratified,"relational, shuffled",0.5089536014646147
+0.1,1,original,calendar only,0.5528378516740423
+0.1,1,original,"relational, own chart",0.5511541393158211
+0.1,1,original,"relational, shuffled",0.5490153695634862
+0.1,1,bidirectional,calendar only,0.5420416149986917
+0.1,1,bidirectional,"relational, own chart",0.5248063161966302
+0.1,1,bidirectional,"relational, shuffled",0.518412759809331
+0.1,1,stratified,calendar only,0.5320417287630401
+0.1,1,stratified,"relational, own chart",0.5194025096415285
+0.1,1,stratified,"relational, shuffled",0.5171272226709593
+0.1,2,original,calendar only,0.5723385610928863
+0.1,2,original,"relational, own chart",0.5504651058284276
+0.1,2,original,"relational, shuffled",0.5467015683278658
+0.1,2,bidirectional,calendar only,0.5505325124702286
+0.1,2,bidirectional,"relational, own chart",0.5087403945535433
+0.1,2,bidirectional,"relational, shuffled",0.5207612456747405
+0.1,2,stratified,calendar only,0.5364669932143981
+0.1,2,stratified,"relational, own chart",0.5099761829865637
+0.1,2,stratified,"relational, shuffled",0.5183346065699006
+0.1,3,original,calendar only,0.5645437316947108
+0.1,3,original,"relational, own chart",0.5559179923046
+0.1,3,original,"relational, shuffled",0.5520358352954688
+0.1,3,bidirectional,calendar only,0.5530810314133119
+0.1,3,bidirectional,"relational, own chart",0.5220467466835124
+0.1,3,bidirectional,"relational, shuffled",0.5205306380290587
+0.1,3,stratified,calendar only,0.5389306839717452
+0.1,3,stratified,"relational, own chart",0.5179119048986389
+0.1,3,stratified,"relational, shuffled",0.5149600872911043
+0.2,0,original,calendar only,0.6052977859145259
+0.2,0,original,"relational, own chart",0.5890382745008295
+0.2,0,original,"relational, shuffled",0.5822987585102122
+0.2,0,bidirectional,calendar only,0.5844727959265404
+0.2,0,bidirectional,"relational, own chart",0.5596887693803992
+0.2,0,bidirectional,"relational, shuffled",0.5474798329423879
+0.2,0,stratified,calendar only,0.5725842439498827
+0.2,0,stratified,"relational, own chart",0.558418673837176
+0.2,0,stratified,"relational, shuffled",0.545260026317295
+0.2,1,original,calendar only,0.6070351873129999
+0.2,1,original,"relational, own chart",0.5833722028190804
+0.2,1,original,"relational, shuffled",0.582382452986883
+0.2,1,bidirectional,calendar only,0.5822800650732074
+0.2,1,bidirectional,"relational, own chart",0.5524851821936042
+0.2,1,bidirectional,"relational, shuffled",0.5552610322976986
+0.2,1,stratified,calendar only,0.5712335468310941
+0.2,1,stratified,"relational, own chart",0.5528150988043367
+0.2,1,stratified,"relational, shuffled",0.5545670697716749
+0.2,2,original,calendar only,0.6021210623286748
+0.2,2,original,"relational, own chart",0.5875050554981349
+0.2,2,original,"relational, shuffled",0.5776636857951737
+0.2,2,bidirectional,calendar only,0.5853480429604998
+0.2,2,bidirectional,"relational, own chart",0.5454657798948456
+0.2,2,bidirectional,"relational, shuffled",0.5435334561632139
+0.2,2,stratified,calendar only,0.5738776794140116
+0.2,2,stratified,"relational, own chart",0.542926796387004
+0.2,2,stratified,"relational, shuffled",0.5419381656405877
+0.2,3,original,calendar only,0.5981737782116808
+0.2,3,original,"relational, own chart",0.5915580313558835
+0.2,3,original,"relational, shuffled",0.5886521564348475
+0.2,3,bidirectional,calendar only,0.5903750071785447
+0.2,3,bidirectional,"relational, own chart",0.556469304542583
+0.2,3,bidirectional,"relational, shuffled",0.5592028943892493
+0.2,3,stratified,calendar only,0.5759375179463618
+0.2,3,stratified,"relational, own chart",0.5583759260322747
+0.2,3,stratified,"relational, shuffled",0.5529202320105667
+0.4,0,original,calendar only,0.6920647634304022
+0.4,0,original,"relational, own chart",0.6629555466559872
+0.4,0,original,"relational, shuffled",0.6609645860747182
+0.4,0,bidirectional,calendar only,0.6540076663424681
+0.4,0,bidirectional,"relational, own chart",0.6252302763315979
+0.4,0,bidirectional,"relational, shuffled",0.6186967217804221
+0.4,0,stratified,calendar only,0.6439384404142113
+0.4,0,stratified,"relational, own chart",0.6298529664168431
+0.4,0,stratified,"relational, shuffled",0.6206647977573088
+0.4,1,original,calendar only,0.6924380837533135
+0.4,1,original,"relational, own chart",0.6583997906735987
+0.4,1,original,"relational, shuffled",0.6542530801697365
+0.4,1,bidirectional,calendar only,0.6535420529914335
+0.4,1,bidirectional,"relational, own chart",0.6201294638286253
+0.4,1,bidirectional,"relational, shuffled",0.6132012150032423
+0.4,1,stratified,calendar only,0.6439289655407787
+0.4,1,stratified,"relational, own chart",0.6223478686249303
+0.4,1,stratified,"relational, shuffled",0.614623269359848
+0.4,2,original,calendar only,0.6953893857008043
+0.4,2,original,"relational, own chart",0.6640228283826901
+0.4,2,original,"relational, shuffled",0.6623713656585628
+0.4,2,bidirectional,calendar only,0.6547319462544376
+0.4,2,bidirectional,"relational, own chart",0.619152473823754
+0.4,2,bidirectional,"relational, shuffled",0.624151799757336
+0.4,2,stratified,calendar only,0.6472722778951152
+0.4,2,stratified,"relational, own chart",0.6225340403541095
+0.4,2,stratified,"relational, shuffled",0.6261739990113693
+0.4,3,original,calendar only,0.6979727789582496
+0.4,3,original,"relational, own chart",0.6612530867742491
+0.4,3,original,"relational, shuffled",0.6675472348245564
+0.4,3,bidirectional,calendar only,0.6608166312525124
+0.4,3,bidirectional,"relational, own chart",0.6147705737092976
+0.4,3,bidirectional,"relational, shuffled",0.6229598575776718
+0.4,3,stratified,calendar only,0.6498133578360994
+0.4,3,stratified,"relational, own chart",0.6216045483259633
+0.4,3,stratified,"relational, shuffled",0.6274162981680353

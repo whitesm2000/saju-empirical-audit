@@ -1,0 +1,13 @@
+strata,occupation,wald_chi2_6,p
+"year, month, gender",athlete,5.352356564571136,0.4994778608530561
+"year, month, gender",politician,53.80158223023881,8.089011167916702e-10
+"year, month, gender",scientist,2.47743478756836,0.8709844751212031
+"year, month, gender",actor,54.08860795164388,7.079770828287598e-10
+"year, month, gender",writer,17.12534079681781,0.0088334703093283
+"year, month, gender",composer_musician,5.724659297419825,0.4547297364139701
+"year, month, gender, country",athlete,6.039942025057367,0.41873066478931104
+"year, month, gender, country",politician,30.004565185292787,3.9229972664092607e-05
+"year, month, gender, country",scientist,2.751941678783809,0.8392743765947471
+"year, month, gender, country",actor,30.50518100849484,3.150216027713716e-05
+"year, month, gender, country",writer,11.897010225838354,0.06430621441441559
+"year, month, gender, country",composer_musician,1.6603250081026948,0.9481429601966969

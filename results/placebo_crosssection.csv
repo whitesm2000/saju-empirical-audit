@@ -1,0 +1,19 @@
+sample,occupation,rules,logit,fe
+"capped, as returned",actor,1000,0.276,0.108
+"capped, as returned",athlete,1000,0.082,0.071
+"capped, as returned",composer_musician,1000,0.342,0.065
+"capped, as returned",politician,1000,0.454,0.137
+"capped, as returned",scientist,1000,0.64,0.086
+"capped, as returned",writer,1000,0.553,0.132
+complete (200k draw),actor,300,0.056666666666666664,0.04
+complete (200k draw),athlete,300,0.23666666666666666,0.05333333333333334
+complete (200k draw),composer_musician,300,0.07,0.06333333333333334
+complete (200k draw),politician,300,0.16666666666666666,0.016666666666666666
+complete (200k draw),scientist,300,0.08666666666666667,0.056666666666666664
+complete (200k draw),writer,300,0.1,0.056666666666666664
+"random order, same cap",actor,1000,0.05,0.052
+"random order, same cap",athlete,1000,0.066,0.084
+"random order, same cap",composer_musician,1000,0.04,0.055
+"random order, same cap",politician,1000,0.063,0.069
+"random order, same cap",scientist,1000,0.077,0.072
+"random order, same cap",writer,1000,0.035,0.013

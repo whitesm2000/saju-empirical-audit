@@ -1,42 +1,28 @@
-# Empirical Evaluation of Four Pillars of Destiny (사주명리학 / BaZi) Across 88,351 Individuals
+# Code and data for "Calendar confounding and truncated queries in biographical knowledge graphs"
 
-This repository contains the reproducible Python analysis pipeline, astronomical Manse-ryeok (만세력) engine, aggregate result tables, and publication figures accompanying the manuscript:
+Ju-un (Julian) Park, Independent Researcher, United States
 
-> **Large-Scale Empirical Audit of Four Pillars of Destiny (Saju / BaZi) Across 88,351 Individuals Reveals Null Predictive Validity**
+Code and data for the manuscript "Calendar confounding and truncated queries in biographical knowledge graphs: a negative-control audit using astrology".
 
-## Key Results at a Glance
+This version replaces the earlier contents of this repository. The earlier analysis used queries that had been cut off by row limits and read year-only dates as 1 January, and its results should not be used. The manuscript explains the errors and the corrections.
 
-* **Total sample:** 88,351 unique CC0 Wikidata public figures (including 22,501 East Asians and 7,820 South Koreans), 67,636 dated life events, and 4,327 real married/divorced couples. Wikidata records birth dates but not birth times, so the six date-based characters (Year, Month, Day pillars) are tested.
-* **Omnibus classical rules:** **0 / 129** pre-registered classical Saju rules survived Benjamini–Hochberg FDR correction (`q < 0.05`), within families or pooled (pooled minimum `q = 0.378`). The 129 p-values are consistent with the Uniform(0,1) null (**Kolmogorov–Smirnov D = 0.077, p = 0.403**; median `p = 0.522`).
-* **Positive Bayesian & equivalence evidence for the null:** JZS Bayes factors across 16 headline claims range from **BF01 = 13.3 to 213.5**, with 12 of 16 claims statistically equivalent to zero within **±1.0–1.5 percentage points** (TOST).
-* **Model-free ML ceilings:** LightGBM extracted no predictive signal beyond smooth non-Saju `(birth_year, day_of_year, gender, country)` controls for 11 occupational targets or lifespan, and real natal charts never beat shuffled strangers' charts in within-person event timing (0/7).
+All personal records come from Wikidata (CC0) and are identified by Wikidata item number. They contain no names.
 
-## Repository Structure
+## Contents
+- `data/`: row-limited retrieval of 4 December 2026 (people, events, families, couples)
+- `raw/`: complete query results from a dump last modified on 27 November 2026 (`provenance.json`)
+- `code/`: analysis scripts; `calendar_engine.py` computes the pillars, `rules.py` the additional rules
+- `archived_tables/`: rule lists and results of the earlier row-limited analysis
+- `results/`, `figures/`: outputs used in the paper
 
-```text
-├── src/                # Deterministic Manse-ryeok engine & study scripts
-├── results/            # Aggregate statistical result CSVs (no individual records)
-├── figures/            # 300-DPI PNG and vector PDF manuscript figures
-├── requirements.txt    # Pinned Python dependencies
-├── LICENSE             # MIT License (code) / CC0 (aggregate tables)
-└── README.md
-```
+## Reproduction
+Python 3.12 with `requirements.txt`. From `code/`:
 
-## Data Availability
+1. `python build_tables.py` (writes `data/natal.parquet` and `data/timing.npz`; needed first)
+2. `python verify_reproduction.py` (checks the pipeline against the archived tables)
+3. `python occupation.py`, `placebo_crosssection.py`, `truncation_curve.py`, `occupation_ml.py`, `day_pillar_joint.py`, `day_cycle_scan.py [weekday]`, `actor_probe.py`, `weekday_occupation.py`, `same_date_pairs.py`
+4. `python omnibus.py capped 5000` and `python omnibus.py complete 5000`; `python headline.py capped` and `complete`; `python placebo_families.py capped 1000` and `complete 1000`; `python heaping.py`; `python divorce_replication.py`. `results/omnibus_complete_*_uniform_day.csv` are from an earlier version of `omnibus.py` that gave every day of the birth month equal probability (Section 3.3)
+5. `python timing_artifacts.py capped` and `complete`; `python clustering_simulation.py`
+6. `python flow.py`; `python figures.py`
 
-* Every cohort (events, East Asian/Korean cohort, family 육친 events, and 4,327 couples) is **CC0 public domain** and reproduces directly via live Wikidata SPARQL queries in `src/build_datasets.py`, `src/fetch_wd_marriage.py`, `src/fetch_til_death_couples.py`, `src/run_east_asian_and_personality.py`, and `src/run_wave1_yukchin_family.py`.
-* No third-party licensed records are used or redistributed.
-
-## Quick Reproduction
-
-The exact-FE generator requires `data/wd_people.parquet` from `src/build_datasets.py` and the committed `results/design2_classical_traits.csv` test specifications.
-
-```bash
-python3 -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
-python src/saju_engine.py          # astronomical verification
-python src/validate_engine.py
-python src/run_design2_wikidata_exact_fe.py
-python src/recompute_wd_only.py    # omnibus FDR, KS, Bayes-factor and ML summary numbers
-python src/generate_pub_figures.py # regenerate Figures 1-3 from results/*.csv
-```
+`fetch_complete_cohorts.py`, `count_queries.py` and `fetch_complete_events.py` repeat the retrieval. The endpoint serves the latest dump, so later runs will return different rows; use the files in `raw/` to reproduce the paper. "Capped" in file names means row-limited.

@@ -1,0 +1,30 @@
+mode,group,n
+capped,WD,50994
+capped,WD & EA,2050
+capped,WD & FAM,1473
+capped,EA,22501
+capped,EA & FAM,172
+capped,FAM,15972
+capped,couples,4327
+capped,couples divorced,3574
+capped,eminence,68208
+complete,any dated event,270119
+complete,events or occupation or couple,1066734
+complete,WD,86409
+complete,WD & EA,1729
+complete,WD & FAM,43024
+complete,WD & CPL,3306
+complete,WD & OCC,9361
+complete,EA,43239
+complete,EA & FAM,2503
+complete,EA & CPL,289
+complete,EA & OCC,6123
+complete,FAM,187510
+complete,FAM & CPL,3301
+complete,FAM & OCC,35410
+complete,CPL,8096
+complete,CPL & OCC,3081
+complete,OCC,841172
+complete,couples,4435
+complete,couples divorced,3646
+complete,eminence,1214451
